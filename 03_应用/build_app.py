@@ -231,7 +231,7 @@ function render(){
   });
   const thrY = yv(50);
   grid += '<line x1="'+PL+'" y1="'+thrY+'" x2="'+(W-PR)+'" y2="'+thrY+'" stroke="#e08a2e" stroke-width="1.5" stroke-dasharray="6,3"/>'+
-          '<text x="'+(W-PR)+'" y="'+(thrY-5)+'" text-anchor="end" font-size="11" fill="#e08a2e">决策阈值 50 分</text>';
+          '<text x="'+(PL+4)+'" y="'+(thrY-6)+'" text-anchor="start" font-size="10" fill="#e08a2e">阈值 50 分</text>';
   const pts = ys.map((d,i)=>xs[i]+','+yv(d.score)).join(' ');
   let dots='';
   ys.forEach((d,i)=>{
