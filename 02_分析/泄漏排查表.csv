@@ -1,0 +1,27 @@
+﻿字段名,所属表,披露时点,预测时点可得性,判定结论,处理方式,判断依据
+company_id,两表,上市即有，静态,可得,标识列,不作特征,仅作面板主键与分组键，入模会让模型记忆公司个体
+company_name,company_info,上市即有，静态,可得,标识列,不作特征,虚构名称，无财务含义；入模等于记忆个体
+industry,company_info,上市即有，静态,可得,分组列,仅用于行业标准化分组，不直接入模,行业间杠杆天然不可比；直接 one-hot 入模会把行业占比差异变成风险判断，属歧视性变量
+region,company_info,工商登记，静态,可得,敏感属性,不作特征,注册地省份与财务风险无因果联系，入模构成地域歧视，合规红线排除
+listing_year,company_info,上市即有，静态,可得,可派生,派生为『上市年限』,绝对年份无业务含义，转为相对年限
+employees,company_info,年报披露，随第 t 年年报,可得,可派生,取自然对数派生『员工规模对数』,消除右偏量纲影响
+year,financial_panel,会计年度标识,可得,时间键,仅用于滚动验证切分，不作特征,入模会让模型记忆各年度标签先验（2025 标签对应 2026），构成时间泄漏
+revenue,financial_panel,第 t 年年报利润表，随年报披露,可得,保留,保留,年报主表项目，预测时点已公开
+total_assets,financial_panel,第 t 年年报资产负债表，随年报披露,可得,保留,保留,年报主表项目，预测时点已公开
+total_liabilities,financial_panel,第 t 年年报资产负债表，随年报披露,可得,保留,保留,年报主表项目，预测时点已公开
+current_assets,financial_panel,第 t 年年报资产负债表，随年报披露,可得,保留,保留,年报主表项目，预测时点已公开
+current_liabilities,financial_panel,第 t 年年报资产负债表，随年报披露,可得,保留,保留,年报主表项目，预测时点已公开
+inventory,financial_panel,第 t 年年报资产负债表，随年报披露,可得,保留,保留,年报主表项目，预测时点已公开
+receivables,financial_panel,第 t 年年报资产负债表，随年报披露,可得,保留,保留,年报主表项目，预测时点已公开
+cash,financial_panel,第 t 年年报资产负债表，随年报披露,可得,保留,保留,年报主表项目，预测时点已公开
+net_profit,financial_panel,第 t 年年报利润表，随年报披露,可得,保留,保留,年报主表项目，预测时点已公开
+gross_profit,financial_panel,第 t 年年报利润表，随年报披露,可得,保留,保留,年报主表项目，预测时点已公开
+operating_cash_flow,financial_panel,第 t 年年报现金流量表，随年报披露,可得,保留,保留,年报主表项目，预测时点已公开
+interest_expense,financial_panel,第 t 年年报财务费用附注，随年报披露,可得,保留,保留,年报附注项目，预测时点已公开
+ebit,financial_panel,第 t 年年报利润表，随年报披露,可得,保留,保留,年报主表项目，预测时点已公开
+equity,financial_panel,第 t 年年报资产负债表，随年报披露,可得,保留,保留,年报主表项目，预测时点已公开
+revenue_prev,financial_panel,第 t 年年报比较期（上年数），与本期同日披露,可得,保留,保留,上年比较数与本期同时披露，非未来信息
+net_profit_prev,financial_panel,第 t 年年报比较期（上年数），与本期同日披露,可得,保留,保留,上年比较数与本期同时披露，非未来信息
+pledge_ratio,financial_panel,第 t 年年报『股份变动及股东情况』，随年报披露,可得,保留,保留,年报附注治理类信息，预测时点已公开，是合理的前瞻治理信号
+audit_opinion,financial_panel,第 t 年审计报告结论，与风险警示认定同期定稿,不可得（同期后验）,剔除,剔除（另设敏感性对照实验量化其影响）,非标准审计意见本身就是交易所『其他风险警示』的触发情形之一，与 t+1 年认定同源、同期；在『仅凭已披露报表项目做前瞻判断』的口径下属结果性伴随信息，不构成可得预测变量
+risk_label,financial_panel,第 t+1 年风险警示结果，晚于预测时点,不可得,标签,剔除（目标变量）,标签本身，且禁止使用标签或标签衍生变量做特征
