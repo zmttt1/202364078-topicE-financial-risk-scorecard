@@ -39,9 +39,28 @@ DEFAULT_OUT = ROOT / "07_GitHub" / "发布验证记录.md"
 DEFAULT_DATA = ROOT / "01_数据" / "原始数据"
 INFO_MD = ROOT / "07_GitHub" / "仓库信息.md"
 
-# 发布基线提交（2026-12-07 本地源码仓库 HEAD），用于确认远端推送的是同一份代码而非空仓库/旧版本。
+# 发布基线提交，用于确认远端推送的是同一份代码而非空仓库/旧版本。
+# 优先取本地仓库当前 HEAD（本脚本位于 <仓库>/07_GitHub/），因此跟随最新提交；
+# 在非 git 目录中运行（如验收方解压后）时回退到打包时的提交号。
+_FALLBACK_HEAD = "9655fff"
+
+
+def _detect_head() -> str:
+    try:
+        p = subprocess.run(
+            ["git", "-C", str(ROOT), "rev-parse", "HEAD"],
+            capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=15,
+        )
+        sha = (p.stdout or "").strip()
+        if p.returncode == 0 and len(sha) == 40:
+            return sha
+    except Exception:
+        pass
+    return _FALLBACK_HEAD
+
+
 # 若本人在发布后又追加提交，远端 HEAD 与本值不同属正常，脚本给出 WARN 并提示确认，不判 FAIL。
-EXPECTED_HEAD = "a5672d9bc9d85809ef67ac9ed4a037975f14fc0c"
+EXPECTED_HEAD = _detect_head()
 
 REQUIRED_FILES = [
     "README.md",

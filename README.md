@@ -121,7 +121,7 @@ python 04_报告/build_report.py                       # 生成分析报告.pdf 
 - 约 2% 缺失以训练期行业中位数填补；未提供报表重述说明，异常值以训练期分位缩尾处理。
 - 新行业"新能源"仅 4 家公司，v2 外推性能下降的应对方案见 `06_过程/变更响应.md`。
 - **演示视频（3—5 分钟 MP4，需本人出镜或配音）须由本人录制**，本包提供逐镜脚本与录制说明，未代录、未伪造。
-- **GitHub 仓库链接与账号登录验证须由本人完成**：本机未配置 GitHub 凭据、未安装 `gh` CLI，未代为发布，也未填写任何未经核实的链接。已准备的本地源码仓库位于工作区 `github_repo/`（最新提交 `a5672d9`，分支 `main`，源码-only、不含课程数据），发布命令与人工验证清单见 `07_GitHub/发布说明.md`；从干净克隆目录加数据后 `run_all.py` 已实测 9 步全部通过。发布后执行 `python 07_GitHub/verify_github.py --url <真实URL>` 可一键核验账号登录、仓库可访问、提交一致性、代码完整、数据合规、代码可运行与文档回填，并生成 `07_GitHub/发布验证记录.md` 作为验收凭证；补网页登录截图后回填本文件与 `07_GitHub/仓库信息.md`，重新打包即可闭环。
+- **GitHub 仓库已发布并通过机器核验**：https://github.com/zmttt1/202364078-topicE-financial-risk-scorecard （Public，GitHub 账号 `zmttt1`，2026-12-08 首次推送 `main`，43 个源码/文档文件）。仓库为源码-only、不含课程原始 CSV，验收人无需登录即可打开；`07_GitHub/发布验证记录.md` 记录了 7 项核验结果（账号登录有效、仓库可访问、远端提交一致、文件完整、数据合规、干净克隆复跑 `run_all.py` 成功、链接与文档一致）。复核命令：`python 07_GitHub/verify_github.py --url https://github.com/zmttt1/202364078-topicE-financial-risk-scorecard`。本地源码仓库仍位于工作区 `github_repo/`（分支 `main`）。
 
 ## 9. 合规声明
 
